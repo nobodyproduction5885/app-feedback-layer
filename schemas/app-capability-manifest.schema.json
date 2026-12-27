@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/app-capability-manifest.schema.json",
+  "title": "Nobodyworld App Capability Manifest",
+  "description": "Declares one application's authoritative capability, owned data, provided/consumed contracts, Feedback Layer surfaces, and privacy posture without exposing internal databases.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "appId",
+    "displayName",
+    "coreCapability",
+    "authority",
+    "provides",
+    "consumes",
+    "feedback"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "app-capability-manifest@1"
+    },
+    "appId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "coreCapability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "phrase"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$"
+        },
+        "phrase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owns", "doesNotOwn"],
+      "properties": {
+        "owns": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capabilityKey" }
+        },
+        "doesNotOwn": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capabilityKey" }
+        }
+      }
+    },
+    "provides": {
+      "type": "array",
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/contract" }
+    },
+    "consumes": {
+      "type": "array",
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/consumption" }
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["captureSupported", "stableAnchorNamespace", "privateByDefault"],
+      "properties": {
+        "captureSupported": { "type": "boolean" },
+        "developmentOnly": { "type": "boolean", "default": true },
+        "stableAnchorNamespace": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$"
+        },
+        "privateByDefault": { "type": "boolean" },
+        "approvedOrigins": {
+          "description": "Optional local-development origin hints. Runtime authorization remains local configuration and must not trust this manifest alone.",
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 300
+          }
+        },
+        "excludedSurfacePatterns": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "manifestRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "capabilityKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{1,127}$"
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "version", "mode", "description"],
+      "properties": {
+        "key": { "$ref": "#/$defs/capabilityKey" },
+        "version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*\\.[0-9]+\\.[0-9]+$"
+        },
+        "mode": {
+          "enum": ["read", "propose", "write", "open"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "externalWrite": { "type": "boolean", "default": false },
+        "requiresOwnerConfirmation": { "type": "boolean", "default": false },
+        "privacy": {
+          "enum": ["public-metadata", "bounded-private", "private-local"]
+        }
+      }
+    },
+    "consumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "minimumVersion", "required"],
+      "properties": {
+        "key": { "$ref": "#/$defs/capabilityKey" },
+        "minimumVersion": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*\\.[0-9]+\\.[0-9]+$"
+        },
+        "required": { "type": "boolean" },
+        "fallback": {
+          "enum": ["built-in", "cached", "degraded", "unavailable"]
+        }
+      }
+    }
+  }
+}

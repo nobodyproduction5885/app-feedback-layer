@@ -1,0 +1,8 @@
+body { margin: 24px; color: #17324b; background: #f4f7fa; font: 16px system-ui; }
+main { max-width: 1000px; margin: auto; }
+button, a, output, em, small, strong, .badge { display: inline-block; margin: 8px; padding: 12px; }
+button { border: 1px solid #bdcbd8; border-radius: 6px; background: white; color: inherit; font: inherit; }
+section, article { padding: 24px; margin: 12px 0; background: #e6edf5; border-radius: 8px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+svg { vertical-align: middle; margin: 8px; fill: #3373a5; }
+h1, h2, h3, p { padding: 8px; }

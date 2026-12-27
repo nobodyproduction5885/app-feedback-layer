@@ -1,0 +1,134 @@
+{
+  "$schema": "../schemas/app-capability-manifest.schema.json",
+  "schemaVersion": "app-capability-manifest@1",
+  "appId": "app-feedback-layer",
+  "displayName": "Feedback Layer",
+  "coreCapability": {
+    "key": "development-annotation-lifecycle",
+    "phrase": "Development annotation capture and lifecycle",
+    "description": "Captures project-owned observations and evidence, supports review and promotion references, and preserves owner verification independently of external work completion."
+  },
+  "authority": {
+    "owns": [
+      "feedback.sessions",
+      "feedback.annotations",
+      "feedback.anchors",
+      "feedback.attachments",
+      "feedback.review-decisions",
+      "feedback.promotion-references",
+      "feedback.owner-verification"
+    ],
+    "doesNotOwn": [
+      "planning.tasks",
+      "github.issues",
+      "github.pull-requests",
+      "switchboard.task-graph",
+      "prompt.lifecycle",
+      "world-state.assertions",
+      "workspace.windows",
+      "repository.analysis"
+    ]
+  },
+  "provides": [
+    {
+      "key": "feedback.capture",
+      "version": "1.0.0",
+      "mode": "write",
+      "description": "Capture one bounded annotation through exact-origin, capture-only local authorization.",
+      "externalWrite": false,
+      "requiresOwnerConfirmation": false,
+      "privacy": "private-local"
+    },
+    {
+      "key": "feedback.project-summary",
+      "version": "1.0.0",
+      "mode": "read",
+      "description": "Return a bounded project feedback summary without screenshots, full threads, credentials, or local paths.",
+      "externalWrite": false,
+      "requiresOwnerConfirmation": false,
+      "privacy": "bounded-private"
+    },
+    {
+      "key": "feedback.promotion-preview",
+      "version": "1.0.0",
+      "mode": "propose",
+      "description": "Generate a deterministic exact-destination preview with no external write; append minimal local audit evidence only.",
+      "externalWrite": false,
+      "requiresOwnerConfirmation": true,
+      "privacy": "bounded-private"
+    },
+    {
+      "key": "feedback.open",
+      "version": "1.0.0",
+      "mode": "open",
+      "description": "Open the authoritative local review workspace for a project, session, or annotation.",
+      "externalWrite": false,
+      "requiresOwnerConfirmation": false,
+      "privacy": "private-local"
+    },
+    {
+      "key": "feedback.promotion-confirm",
+      "version": "1.0.0",
+      "mode": "write",
+      "description": "Owner-confirmed revision/digest/expiry-bound issue creation with durable idempotency and marker recovery.",
+      "externalWrite": true,
+      "requiresOwnerConfirmation": true,
+      "privacy": "bounded-private"
+    },
+    {
+      "key": "feedback.promotion-refresh",
+      "version": "1.0.0",
+      "mode": "read",
+      "description": "Owner-authorized bounded external issue refresh without changing annotation lifecycle or owner verification.",
+      "externalWrite": false,
+      "requiresOwnerConfirmation": true,
+      "privacy": "bounded-private"
+    },
+    {
+      "key": "feedback.promotion-unlink",
+      "version": "1.0.0",
+      "mode": "write",
+      "description": "Owner-authorized local reference unlink preserving audit history and idempotency tombstones; no external call.",
+      "externalWrite": false,
+      "requiresOwnerConfirmation": true,
+      "privacy": "private-local"
+    }
+  ],
+  "consumes": [
+    {
+      "key": "prompt.resolve",
+      "minimumVersion": "1.0.0",
+      "required": false,
+      "fallback": "built-in"
+    },
+    {
+      "key": "github.repository-state",
+      "minimumVersion": "1.0.0",
+      "required": false,
+      "fallback": "degraded"
+    },
+    {
+      "key": "workspace.snapshot-reference",
+      "minimumVersion": "1.0.0",
+      "required": false,
+      "fallback": "unavailable"
+    }
+  ],
+  "feedback": {
+    "captureSupported": true,
+    "developmentOnly": true,
+    "stableAnchorNamespace": "feedback-layer",
+    "privateByDefault": true,
+    "approvedOrigins": [],
+    "excludedSurfacePatterns": [
+      "input[type=password]",
+      "[data-feedback-private]",
+      "[data-feedback-redact]"
+    ]
+  },
+  "metadata": {
+    "repository": "Nobodyworld/app-feedback-layer",
+    "manifestRevision": 2,
+    "updatedAt": "2026-09-08T00:00:00Z"
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-app-version="0.2.0-demo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Feedback Layer embedded capture demo.">
+  <title>Prompt Workspace — Feedback Layer Demo</title>
+  <link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+  <div class="demo-shell">
+    <aside class="demo-sidebar" data-feedback-id="demo.sidebar.collections" aria-label="Collections">
+      <div class="demo-brand"><span class="demo-logo">P</span><strong>Prompt Workspace</strong></div>
+      <button class="sidebar-section" type="button" aria-expanded="true"><span>Collections</span><span>⌃</span></button>
+      <nav class="collection-list" aria-label="Prompt collections">
+        <button class="collection active" type="button"><span>Daily work</span><span data-feedback-id="demo.sidebar.collection-count" role="status">12</span></button>
+        <button class="collection" type="button"><span>Development</span><span>8</span></button>
+        <button class="collection" type="button"><span>Research</span><span>5</span></button>
+        <button class="collection" type="button"><span>Archived</span><span>14</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span>Local library</span><span class="online-dot"></span></div>
+    </aside>
+    <main class="demo-main">
+      <header class="demo-toolbar">
+        <div><div class="crumb">Daily work / Long-form review</div><h1>Repository continuation prompt</h1></div>
+        <div class="toolbar-actions"><button type="button" class="tool-button">Duplicate</button><button type="button" class="tool-button" id="export-button" data-feedback-id="demo.toolbar.export">Export</button><button type="button" class="tool-button primary">Save</button></div>
+      </header>
+      <div class="demo-content">
+        <article class="editor" data-feedback-id="demo.editor.document" data-component="PromptEditor">
+          <div class="editor-meta"><span>Version 7</span><span>Modified today</span><span>1,284 words</span></div>
+          <h2>Continue the current repository slice</h2>
+          <p>You are working inside an existing application repository. Begin by inspecting the current branch, open pull requests, issue state, and durable product documentation before modifying files.</p>
+          <h3>Primary objective</h3>
+          <p>Complete one coherent slice of work that materially advances the application without expanding into unrelated features. Preserve existing user decisions and record exact validation evidence.</p>
+          <h3>Required operating boundary</h3>
+          <ul><li>Do not rewrite authoritative project data owned by another application.</li><li>Do not claim native Windows acceptance unless it was actually executed.</li><li>Keep owner verification distinct from automated completion.</li><li>Stop on unexplained branch or worktree divergence.</li></ul>
+          <h3>Implementation expectations</h3>
+          <p>Prefer a complete vertical path over disconnected scaffolding. The result should be usable through the normal interface, persist across restart, degrade honestly when dependencies are unavailable, and include regression coverage for the new behavior.</p>
+          <blockquote>Annotations captured through Feedback Layer belong to the project. They survive the current browser tab, agent session, package version, and app rebuild.</blockquote>
+          <h3>Completion report</h3>
+          <p>Return the exact starting and final SHA, changed files, validation commands, test counts, limitations, and the next likely owner action. Do not mark the work manually verified.</p>
+        </article>
+        <aside class="inspector" aria-label="Prompt details" data-feedback-id="demo.inspector.metadata">
+          <h2>Details</h2><dl><dt>Status</dt><dd>Active</dd><dt>Collection</dt><dd>Daily work</dd><dt>Tags</dt><dd>github, codex, continuity</dd><dt>Usage</dt><dd>18 runs</dd></dl>
+          <button type="button" class="inspector-button">View version history</button>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <div class="export-toast" id="export-toast" role="status">Export created in your Downloads folder.</div>
+  <script type="module" src="/demo.js"></script>
+</body>
+</html>
