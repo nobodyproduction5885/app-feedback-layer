@@ -131,7 +131,11 @@ test('served SDK exposes immutable contract metadata without runtime or project 
 });
 
 test('unsupported protocol versions and non-loopback Host requests fail explicitly', async () => {
-  const unsupported = await fetch(serviceUrl + '/integration/sample@example.invalid');
+  const unrelated = await fetch(serviceUrl + '/integration/unrelated.json');
+  assert.equal(unrelated.status, 404);
+  assert.deepEqual(await unrelated.json(), { error: 'Not found.' });
+
+  const unsupported = await fetch(serviceUrl + '/integration/feedback-layer.development@2.json');
   assert.equal(unsupported.status, 404);
   assert.deepEqual(await unsupported.json(), {
     error: 'Feedback Layer development integration version is unsupported.',
