@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 
 // Synthetic only. No credential discovery and no network fallback.
 export const FIXTURE_CREDENTIAL = 'synthetic-feedback-github-credential';
-export const FIXTURE_DESTINATION = 'nobodyworld/repository';
+export const FIXTURE_DESTINATION = 'nobodyproduction5885/repository';
 export const jsonResponse = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers });
 
 export class FakeGitHub {
   calls = [];
   issues = [];
   creates = 0;
-  repo = { id: 1234, name: 'repository', full_name: 'Nobodyworld/repository', owner: { login: 'Nobodyworld', id: 127373451, type: 'User' }, has_issues: true, archived: false, disabled: false };
+  repo = { id: 1234, name: 'repository', full_name: 'nobodyproduction5885/repository', owner: { login: 'nobodyproduction5885', id: 372019000, type: 'User' }, has_issues: true, archived: false, disabled: false };
   labels = ['bug', 'review'];
   intercept = null;
   loseResponse = false;
