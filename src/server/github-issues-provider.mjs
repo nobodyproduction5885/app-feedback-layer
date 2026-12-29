@@ -1,11 +1,11 @@
 import { PromotionProviderFailure } from './promotion-contract.mjs';
 import { redactPromotionText } from './promotion-renderer.mjs';
 
-const CANONICAL_OWNER = 'Nobodyworld';
+const CANONICAL_OWNER = 'nobodyproduction5885';
 
 const MESSAGES = Object.freeze({
   UNCONFIGURED: 'GitHub credential is not configured for this process.',
-  DESTINATION: 'Select an exact Nobodyworld-owned GitHub repository; external owners, aliases and redirects are not accepted.',
+  DESTINATION: 'Select an exact nobodyproduction5885-owned GitHub repository; external owners, aliases and redirects are not accepted.',
   DISABLED: 'The selected repository cannot accept issues.',
   LABEL: 'A selected label does not exactly match a label in this repository.',
   AUTHENTICATION: 'GitHub authentication failed.',
@@ -154,6 +154,7 @@ export class GitHubIssuesProvider {
     // Reject missing, moved, renamed, redirected and internally inconsistent metadata.
     if (!Number.isSafeInteger(repo?.id) || repo.id <= 0
       || repo?.owner?.login !== CANONICAL_OWNER
+      || repo.owner.id !== 372019000 || repo.owner.type !== 'User'
       || typeof repo.name !== 'string' || repo.name.toLowerCase() !== exact.split('/')[1]
       || repo.full_name !== `${CANONICAL_OWNER}/${repo.name}`
       || repo.full_name.toLowerCase() !== exact) throw new GitHubFailure('DESTINATION');

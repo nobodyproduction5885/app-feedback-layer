@@ -58,7 +58,7 @@ export async function runPromotionAcceptance(browser, { screenshotDirectory } = 
     checks.push('exact destination/digest/expiry visible, preview has zero provider writes, confirmation requires explicit consent');
     await destination.fill('fixture/other'); assert.equal(await page.locator('[data-promotion-preview-result]').isHidden(), true);
     await destination.fill('https://github.com/example/repository'); await previewButton.click();
-    await page.getByText('Select an exact Nobodyworld-owned GitHub repository; external owners, aliases and redirects are not accepted.', { exact: true }).waitFor();
+    await page.getByText('Select an exact nobodyproduction5885-owned GitHub repository; external owners, aliases and redirects are not accepted.', { exact: true }).waitFor();
     assert.equal(await confirm.isDisabled(), true); assert.equal(fake.creates, 0);
     await destination.fill(FIXTURE_DESTINATION); await makePreview();
     checks.push('destination edit and failed preview invalidate prior confirmation');

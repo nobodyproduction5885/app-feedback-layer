@@ -288,7 +288,10 @@ test('owner or canonical metadata drift blocks preview, confirm, recovery and re
   const f = await fixture(t); const original = f.fake.repo;
   for (const change of [
     { owner: null }, { owner: { login: 'External' } }, { owner: { login: 'nobodyworld' } },
-    { full_name: 'Nobodyworld/moved' }, { name: 'moved' }
+    { owner: { ...original.owner, login: 'Nobodyworld' } },
+    { owner: { ...original.owner, id: 127373451 } },
+    { owner: { ...original.owner, type: 'Organization' } },
+    { full_name: 'nobodyproduction5885/moved' }, { name: 'moved' }
   ]) {
     f.fake.repo = { ...original, ...change };
     await assert.rejects(f.preview(), code('GITHUB_DESTINATION'));
